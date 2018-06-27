@@ -1,33 +1,70 @@
 This small example shows you how to write a unit test. You need to have a JDK installed and a text editor. (In general it is recommended to use a build tool for building your software and running the tests.)
 
-## Preparation
+### Simple Maven Project
 
-Create a new folder `junit-example` and download the current `junit-4.XX.jar` from JUnit's [release page](https://github.com/junit-team/junit/releases) and [Hamcrest](http://search.maven.org/remotecontent?filepath=org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar) to this folder. Change to the folder `junit-example`. All files are created within this folder and all commands are executed there, too.
+Let's create a standard Maven web project structure.
+```
+mvn archetype:generate -DgroupId=com.javadevelopersguide.junit -DartifactId=junit-getting-started
+```
 
-## Create the class under test
+### Project Packaging Structure
+In a typical Jersey application, the project packaging structure may look:
 
-Create a new file `Calculator.java` and copy the following code to this file.
+**Production**
 
+* src/main/java – Java Source code packages and classes
+* src/main/resources – NON-Java Resources, such as property files and Spring configuration
+
+**Test**
+
+* src/test/java – Test Source code packages and classes
+* src/test/resources – NON-Java Resources, such as property files and Spring configuration
+
+```
+── pom.xml
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── javadevelopersguide
+    │   │           └── junit
+    │   │               └── Calculator.java
+    │   ├── resources
+    └── test
+        ├── java
+        │   └── com
+        │       └── javadevelopersguide
+        │           └── junit
+        │               └── CalculatorTest.java
+        └── resources
+```
+### Update JUnit dependencies in pom.xml file
+
+```xml
+<dependency>
+	<groupId>junit</groupId>
+	<artifactId>junit</artifactId>
+	<version>4.12</version>
+	<scope>test</scope>
+</dependency>
+```
+
+## Create Calculator.java class
 ```java
+package com.developersguide.junit;
+
 public class Calculator {
-  public int evaluate(String expression) {
-    int sum = 0;
-    for (String summand: expression.split("\\+"))
-      sum += Integer.valueOf(summand);
-    return sum;
-  }
+	public int evaluate(String expression) {
+		int sum = 0;
+		for (String summand : expression.split("\\+"))
+			sum += Integer.valueOf(summand);
+		return sum;
+	}
+
 }
 ```
 
-Now compile this class:
-
-    javac Calculator.java
-
-The Java compiler creates a file `Calculator.class`.
-
 ## Create a test
-
-Create the file `CalculatorTest.java` and copy the following code to this file.
 
 ```java
 import static org.junit.Assert.assertEquals;
@@ -42,73 +79,32 @@ public class CalculatorTest {
   }
 }
 ```
-Compile the test. On Linux or MacOS
-
-    javac -cp .:junit-4.XX.jar:hamcrest-core-1.3.jar CalculatorTest.java
-
-and on Windows
-
-    javac -cp .;junit-4.XX.jar;hamcrest-core-1.3.jar CalculatorTest.java
-
-
-The Java compiler creates a file `CalculatorTest.class`.
 
 ## Run the test
 
-Run the test from the command line. On Linux or MacOS
+Run the test using maven from the command line
+```
+mvn
+```
 
-    java -cp .:junit-4.XX.jar:hamcrest-core-1.3.jar org.junit.runner.JUnitCore CalculatorTest
+Output
 
-and on Windows
+```
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running com.developersguide.junit.CalculatorTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 sec
 
-    java -cp .;junit-4.XX.jar;hamcrest-core-1.3.jar org.junit.runner.JUnitCore CalculatorTest
+Results :
 
-The output is
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 
-    JUnit version 4.12
-    .
-    Time: 0,006
-    
-    OK (1 test)
-
-The single `.` means that one test has been run and the `OK` in the last line tells you that your test is successful.
-
-## Let the test fail
-
-Modify `Calculator.java` in order to get a failing test. Replace the line
-
-    sum += Integer.valueOf(summand);
-
-with
-
-    sum -= Integer.valueOf(summand);
-
-and recompile the class.
-
-    javac Calculator.java
-
-Run the test again. On Linux or MacOS
-
-    java -cp .:junit-4.XX.jar:hamcrest-core-1.3.jar org.junit.runner.JUnitCore CalculatorTest
-
-and on Windows
-
-    java -cp .;junit-4.XX.jar;hamcrest-core-1.3.jar org.junit.runner.JUnitCore CalculatorTest
-
-Now the test fails and the output is
-
-    JUnit version 4.12
-    .E
-    Time: 0,007
-    There was 1 failure:
-    1) evaluatesExpression(CalculatorTest)
-    java.lang.AssertionError: expected:<6> but was:<-6>
-      at org.junit.Assert.fail(Assert.java:88)
-      ...
-    
-    FAILURES!!!
-    Tests run: 1,  Failures: 1
-
-JUnit tells you which test failed (`evaluatesExpression(CalculatorTest)`) and what went wrong:
-
-    java.lang.AssertionError: expected:<6> but was:<-6>
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 17.022 s
+[INFO] Finished at: 2018-06-27T21:49:29+05:30
+[INFO] Final Memory: 11M/28M
+[INFO] ------------------------------------------------------------------------
+```
