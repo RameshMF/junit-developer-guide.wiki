@@ -1,9 +1,9 @@
 Using `Suite` as a runner allows you to manually build a suite containing tests from many classes. It is the JUnit 4 equivalent of the JUnit 3.8.x `static Test suite()` method. To use it, annotate a class with `@RunWith(Suite.class)` and `@SuiteClasses(TestClass1.class, ...)`. When you run this class, it will run all the tests in all the suite classes.
 
 Let's create login service and user service features, then test both the features as a suite.
-Create LoginService.java and LoginServiceTest.java
+## Create LoginService.java and LoginServiceTest.java
 
-LoginService.java
+### LoginService.java
 ```java
 public class Login {
 	private String userName;
@@ -34,7 +34,7 @@ public class LoginService {
 }
 
 ```
-LoginServiceTest.java
+### LoginServiceTest.java
 ```java
 package com.developersguide.junit.suites;
 import static org.junit.Assert.assertTrue;
@@ -56,9 +56,9 @@ public class LoginServiceTest {
 	}
 }
 ```
-Create UserService.java and UserServiceTest.java
+## Create UserService.java and UserServiceTest.java
 
-UserService.java
+### UserService.java
 ```java
 public class User {
 	private int id;
@@ -90,7 +90,7 @@ public class UserService {
 	}
 }
 ```
-UserServiceTest.java
+### UserServiceTest.java
 ```java
 package com.developersguide.junit.suites;
 
