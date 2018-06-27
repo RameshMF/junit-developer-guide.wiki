@@ -1,9 +1,68 @@
-JUnit provides overloaded assertion methods for all primitive types and Objects and arrays (of primitives or Objects).  The parameter order is expected value followed by actual value.  Optionally the first parameter can be a String message that is output on failure.
+**JUnit** provides overloaded assertion methods for all primitive types and Objects and arrays (of primitives or Objects).  The parameter order is expected value followed by an actual value.  Optionally the first parameter can be a String message that is output on failure.
 There is a slightly different assertion, `assertThat` that has parameters of the optional failure message, the actual value, and a `Matcher` object.  Note that expected and actual are reversed compared to the other assert methods.
 
-## Examples
+Let's create a simple maven project and demonstrate all the assertion methods.
 
-A representative of each assert method is shown.
+```
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+```
+### Simple Maven Project
+
+Let's create a simple maven project.
+```
+mvn archetype:generate
+-DgroupId=org.yourcompany.project
+-DartifactId=application
+```
+
+### Project Packaging Structure
+
+* src/main/java – Java Source code packages and classes
+* src/main/resources – NON-Java Resources, such as property files and Spring configuration
+
+**Test**
+
+* src/test/java – Test Source code packages and classes
+* src/test/resources – NON-Java Resources, such as property files and Spring configuration
+
+```
+── pom.xml
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── javadevelopersguide
+    │   │           └── junit
+    │   │               └── Calculator.java
+    │   ├── resources
+    └── test
+        ├── java
+        │   └── com
+        │       └── javadevelopersguide
+        │           └── junit
+        │               └── CalculatorTest.java
+        └── resources
+```
+### Update JUnit dependencies in pom.xml file
+
+```xml
+<dependency>
+	<groupId>junit</groupId>
+	<artifactId>junit</artifactId>
+	<version>4.12</version>
+	<scope>test</scope>
+</dependency>
+```
+
+## Create an AssertTests.java
 
 ```java
 import static org.hamcrest.CoreMatchers.allOf;
@@ -101,4 +160,56 @@ public class AssertTests {
     assertTrue("failure - should be true", true);
   }
 }
+```
+
+## Run the test
+
+Run the test using maven from the command line
+```
+mvn -Dtest=AssertTests test
+```
+
+Output
+
+```
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Building junit-assertions-examples 0.0.1-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ junit-assertions-examples ---
+[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 0 resource
+[INFO]
+[INFO] --- maven-compiler-plugin:3.1:compile (default-compile) @ junit-assertions-examples ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ junit-assertions-examples ---
+[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 0 resource
+[INFO]
+[INFO] --- maven-compiler-plugin:3.1:testCompile (default-testCompile) @ junit-assertions-examples ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ junit-assertions-examples ---
+[INFO] Surefire report directory: E:\Git_Work\junit-developers-guide\junit-assertions-examples\target\surefire-reports
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running com.developersguide.junit.assetions.AssertTests
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 sec
+
+Results :
+
+Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 1.641 s
+[INFO] Finished at: 2018-06-27T22:12:19+05:30
+[INFO] Final Memory: 6M/19M
+[INFO] ------------------------------------------------------------------------
 ```
