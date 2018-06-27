@@ -109,7 +109,7 @@ Will Output something like the following:
 @After tearDown
 @AfterClass tearDownClass
 ```
-
+### Example 3
 When you have a common fixture, here is what you do:
 
 * Add a field for each part of the fixture
@@ -128,4 +128,40 @@ public class MoneyTest {
         f28USD= new Money(28, "USD"); 
     }
 }
+```
+
+### Example 4
+```java
+import org.junit.*;
+import static org.junit.Assert.*;
+import java.util.*;
+ 
+public class SimpleTest {
+ 
+    private Collection<Object> collection;
+ 
+    @Before
+    public void setUp() {
+        collection = new ArrayList<Object>();
+    }
+ 
+    @Test
+    public void testEmptyCollection() {
+        assertTrue(collection.isEmpty());
+    }
+ 
+ 
+    @Test
+    public void testOneItemCollection() {
+        collection.add("itemA");
+        assertEquals(1, collection.size());
+    }
+}
+```
+Given this test, the methods might execute in the following order:
+````
+setUp()
+testEmptyCollection()
+setUp()
+testOneItemCollection()
 ```
