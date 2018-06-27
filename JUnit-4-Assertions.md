@@ -61,8 +61,7 @@ mvn archetype:generate
 	<scope>test</scope>
 </dependency>
 ```
-
-## Create an AssertTests.java
+### Create an AssertTests.java
 
 ```java
 import static org.hamcrest.CoreMatchers.allOf;
@@ -162,14 +161,14 @@ public class AssertTests {
 }
 ```
 
-## Run the test
+### Run the test
 
 Run the test using maven from the command line
 ```
 mvn -Dtest=AssertTests test
 ```
 
-Output
+### Output
 
 ```
 [INFO] Scanning for projects...
