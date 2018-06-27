@@ -106,35 +106,5 @@ values from the named <code>ParameterSupplier</code> when run as a theory</p>
 <p>The <code>@TestedOn</code> annotation takes an array of values to be used as data points for the annotated 
 parameter.</p>
 
-<p>e.g.</p>
-
-<pre class="lang-java prettyprint prettyprinted" style=""><code><span class="lit">@Theory</span><span class="pln">
-</span><span class="kwd">public</span><span class="pln"> </span><span class="kwd">void</span><span class="pln"> multiplyIsInverseOfDivideWithInlineDataPoints</span><span class="pun">(</span><span class="pln">
-        </span><span class="lit">@TestedOn</span><span class="pun">(</span><span class="pln">ints </span><span class="pun">=</span><span class="pln"> </span><span class="pun">{</span><span class="lit">0</span><span class="pun">,</span><span class="pln"> </span><span class="lit">5</span><span class="pun">,</span><span class="pln"> </span><span class="lit">10</span><span class="pun">})</span><span class="pln"> </span><span class="kwd">int</span><span class="pln"> amount</span><span class="pun">,</span><span class="pln">
-        </span><span class="lit">@TestedOn</span><span class="pun">(</span><span class="pln">ints </span><span class="pun">=</span><span class="pln"> </span><span class="pun">{</span><span class="lit">0</span><span class="pun">,</span><span class="pln"> </span><span class="lit">1</span><span class="pun">,</span><span class="pln"> </span><span class="lit">2</span><span class="pun">})</span><span class="pln"> </span><span class="kwd">int</span><span class="pln"> m
-</span><span class="pun">)</span><span class="pln"> </span><span class="pun">{</span><span class="pln">
-    assumeThat</span><span class="pun">(</span><span class="pln">m</span><span class="pun">,</span><span class="pln"> not</span><span class="pun">(</span><span class="lit">0</span><span class="pun">));</span><span class="pln">
-    assertThat</span><span class="pun">(</span><span class="kwd">new</span><span class="pln"> </span><span class="typ">Dollar</span><span class="pun">(</span><span class="pln">amount</span><span class="pun">).</span><span class="pln">times</span><span class="pun">(</span><span class="pln">m</span><span class="pun">).</span><span class="pln">divideBy</span><span class="pun">(</span><span class="pln">m</span><span class="pun">).</span><span class="pln">getAmount</span><span class="pun">(),</span><span class="pln"> is</span><span class="pun">(</span><span class="pln">amount</span><span class="pun">));</span><span class="pln">
-</span><span class="pun">}</span></code></pre>
-    </div>
-    <div class="grid mb0 fw-wrap ai-start jc-end gs8 gsy">
-    <div class="grid--cell mr16" style="flex: 1 1 100px;">
-<div class="post-menu"><a href="/a/24878016/7430105" title="short permalink to this answer" class="short-link" id="link-post-24878016">share</a><span class="lsep">|</span><a href="/posts/24878016/edit" class="suggest-edit-post" title="revise and improve this post">edit</a><span class="lsep">|</span><a href="#" class="flag-post-link" title="flag this post for serious problems or moderator attention" data-postid="24878016">flag</a></div>                    </div>
-    <div class="post-signature grid--cell fl0">
-<div class="user-info ">
-    <div class="user-action-time">
-        <a href="/posts/24878016/revisions" title="show all edits to this post">edited <span title="2015-03-31 05:49:20Z" class="relativetime">Mar 31 '15 at 5:49</span></a>
-    </div>
-    <div class="user-gravatar32">
-        
-    </div>
-    <div class="user-details">
-        
-        <div class="-flair">
-            
-        </div>
-    </div>
-</div>    </div>
-            
-
-
+## Reference
+https://stackoverflow.com/questions/15760881/list-of-annotations-in-junit
