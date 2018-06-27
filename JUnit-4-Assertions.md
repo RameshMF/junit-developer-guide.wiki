@@ -41,14 +41,13 @@ mvn archetype:generate
     │   │   └── com
     │   │       └── javadevelopersguide
     │   │           └── junit
-    │   │               └── Calculator.java
     │   ├── resources
     └── test
         ├── java
         │   └── com
         │       └── javadevelopersguide
         │           └── junit
-        │               └── CalculatorTest.java
+        │               └── AssertTests.java
         └── resources
 ```
 ### Update JUnit dependencies in pom.xml file
