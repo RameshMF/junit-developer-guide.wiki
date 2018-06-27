@@ -1,4 +1,5 @@
 This small example shows you how to write a unit test. You need to have a JDK installed and a text editor. (In general it is recommended to use a build tool for building your software and running the tests.)
+Let's create simple maven project to demonstrate how to create JUnit test cases.
 
 ### Simple Maven Project
 
@@ -49,6 +50,11 @@ mvn archetype:generate
 ```
 
 ## Create Calculator.java class
+
+Two steps required to create simple test case.
+1. Annotate a method with `@org.junit.Test`
+2. When you want to check equality, import org.junit.Assert.* statically, call assertEquals() and pass expected and actual values.
+
 ```java
 package com.developersguide.junit;
 
