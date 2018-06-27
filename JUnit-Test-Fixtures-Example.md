@@ -13,6 +13,22 @@ A deeper explanation of fixtures, and how they could also be implemented using `
 
 An example of usage:
 
+### Example 1:
+```java
+public class CustomerTest {
+
+  private Customer customer;
+  private static final int ID = 1;
+  private static final String FIRSTNAME = "Winston";
+  private static final String LASTNAME = "Churchill";
+
+  @BeforeEach
+  public void setUp() {
+    customer = new Customer(ID, FIRSTNAME, LASTNAME);
+  }
+}
+```
+### Example 2:
 ```java
 package test;
 
