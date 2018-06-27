@@ -5,6 +5,53 @@ To ignore a test in JUnit you can either comment a method, or delete the `@Test`
 
 Note that `@Ignore` takes an optional parameter (a String) if you want to record a reason why a test is being ignored.
 
+## Simple Maven Project
+
+Let's create a standard Maven web project structure.
+```
+mvn archetype:generate
+-DgroupId=org.yourcompany.project
+-DartifactId=application
+```
+
+## Project Packaging Structure
+
+* src/main/java – Java Source code packages and classes
+* src/main/resources – NON-Java Resources, such as property files and Spring configuration
+
+**Test**
+
+* src/test/java – Test Source code packages and classes
+* src/test/resources – NON-Java Resources, such as property files and Spring configuration
+
+```
+── pom.xml
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── javadevelopersguide
+    │   │           └── junit
+    │   ├── resources
+    └── test
+        ├── java
+        │   └── com
+        │       └── javadevelopersguide
+        │           └── junit
+        │               └── TestCaseIgnoreTest.java
+        └── resources
+```
+## Update JUnit dependencies in pom.xml file
+
+```xml
+<dependency>
+	<groupId>junit</groupId>
+	<artifactId>junit</artifactId>
+	<version>4.12</version>
+	<scope>test</scope>
+</dependency>
+```
+## Create TestCaseIgnoreTest.java Class
 ```java
 package com.developersguide.junit;
 
@@ -44,4 +91,56 @@ public class TestCaseIgnoreTest {
 	}
 
 }
+```
+## Run the test
+
+Run the test using maven from the command line
+```
+mvn test
+```
+
+## Output
+```
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Building junit-ignoring-tests-examples 0.0.1-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ junit-ignoring-tests-examples ---
+[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 0 resource
+[INFO]
+[INFO] --- maven-compiler-plugin:3.1:compile (default-compile) @ junit-ignoring-tests-examples ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ junit-ignoring-tests-examples ---
+[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 0 resource
+[INFO]
+[INFO] --- maven-compiler-plugin:3.1:testCompile (default-testCompile) @ junit-ignoring-tests-examples ---
+[INFO] Changes detected - recompiling the module!
+[WARNING] File encoding has not been set, using platform encoding Cp1252, i.e. build is platform dependent!
+[INFO] Compiling 1 source file to E:\Git_Work\junit-developers-guide\junit-ignoring-tests-examples\target\test-classes
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ junit-ignoring-tests-examples ---
+[INFO] Surefire report directory: E:\Git_Work\junit-developers-guide\junit-ignoring-tests-examples\target\surefire-reports
+
+-------------------------------------------------------
+ T E S T S
+-------------------------------------------------------
+Running com.developersguide.junit.TestCaseIgnoreTest
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0.068 sec
+
+Results :
+
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 2
+
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time: 2.302 s
+[INFO] Finished at: 2018-06-27T22:26:31+05:30
+[INFO] Final Memory: 12M/29M
+[INFO] ------------------------------------------------------------------------
 ```
