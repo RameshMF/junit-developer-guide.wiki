@@ -109,3 +109,23 @@ Will Output something like the following:
 @After tearDown
 @AfterClass tearDownClass
 ```
+
+When you have a common fixture, here is what you do:
+
+* Add a field for each part of the fixture
+* Annotate a method with @org.junit.Before and initialize the variables in that method
+* Annotate a method with @org.junit.After to release any permanent resources you allocated in setUp
+For example, to write several test cases that want to work with different combinations of 12 Swiss Francs, 14 Swiss Francs, and 28 US Dollars, first create a fixture:
+```java
+public class MoneyTest { 
+    private Money f12CHF; 
+    private Money f14CHF; 
+    private Money f28USD; 
+    
+    @Before public void setUp() { 
+        f12CHF= new Money(12, "CHF"); 
+        f14CHF= new Money(14, "CHF"); 
+        f28USD= new Money(28, "USD"); 
+    }
+}
+```
