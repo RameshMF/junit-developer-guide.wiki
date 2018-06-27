@@ -4,13 +4,12 @@ This small example shows you how to write a unit test. You need to have a JDK in
 
 Let's create a standard Maven web project structure.
 ```
-mvn archetype:generate -DgroupId=com.javadevelopersguide.junit -DartifactId=junit-getting-started
+mvn archetype:generate
+-DgroupId=org.yourcompany.project
+-DartifactId=application
 ```
 
 ### Project Packaging Structure
-In a typical Jersey application, the project packaging structure may look:
-
-**Production**
 
 * src/main/java – Java Source code packages and classes
 * src/main/resources – NON-Java Resources, such as property files and Spring configuration
@@ -84,12 +83,39 @@ public class CalculatorTest {
 
 Run the test using maven from the command line
 ```
-mvn
+mvn test
 ```
 
 Output
 
 ```
+[INFO] Scanning for projects...
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] Building junit-getting-started 0.0.1-SNAPSHOT
+[INFO] ------------------------------------------------------------------------
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ junit-getting-started ---
+[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 0 resource
+[INFO]
+[INFO] --- maven-compiler-plugin:3.1:compile (default-compile) @ junit-getting-started ---
+[INFO] Changes detected - recompiling the module!
+[WARNING] File encoding has not been set, using platform encoding Cp1252, i.e. build is platform dependent!
+[INFO] Compiling 1 source file to E:\Git_Work\junit-developers-guide\junit-getting-started\target\classes
+[INFO]
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ junit-getting-started ---
+[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources, i.e. build is platform dependent!
+[INFO] Copying 0 resource
+[INFO]
+[INFO] --- maven-compiler-plugin:3.1:testCompile (default-testCompile) @ junit-getting-started ---
+[INFO] Changes detected - recompiling the module!
+[WARNING] File encoding has not been set, using platform encoding Cp1252, i.e. build is platform dependent!
+[INFO] Compiling 1 source file to E:\Git_Work\junit-developers-guide\junit-getting-started\target\test-classes
+[INFO]
+[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ junit-getting-started ---
+[INFO] Surefire report directory: E:\Git_Work\junit-developers-guide\junit-getting-started\target\surefire-reports
+
 -------------------------------------------------------
  T E S T S
 -------------------------------------------------------
