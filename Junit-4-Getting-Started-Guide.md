@@ -3,7 +3,7 @@ Let's create simple maven project to demonstrate how to create JUnit test cases.
 
 ### Simple Maven Project
 
-Let's create a standard Maven web project structure.
+Let's create a simple maven project.
 ```
 mvn archetype:generate
 -DgroupId=org.yourcompany.project
