@@ -17,6 +17,13 @@ _JUnit 5_ requires _Java 8_ (or higher) at runtime. However, you can still test 
 ### How to Run JUnit 4 Tests on the JUnit Platform
 Just make sure that the _junit-vintage-engine_ artifact is in your test runtime path. In that case JUnit 3 and JUnit 4 tests will automatically be picked up by the JUnit Platform launcher.
 
+### JUnit 5 Advantages
+Let’s start with the previous version – JUnit 4 has some clear limitations:
+
+* The entire framework was contained in a single jar library. The whole library needs to be imported even when only a particular feature is required. In JUnit 5, we get more granularity and can import only what is necessary
+* One test runner can only execute tests in JUnit 4 at a time (e.g. SpringJUnit4ClassRunner or Parameterized ). JUnit 5 allows multiple runners to work simultaneously
+* JUnit 4 never advanced beyond Java 7, missing out on a lot of features from Java 8. JUnit 5 makes good use of Java 8 features
+The idea behind JUnit 5 was to completely rewrite JUnit 4 to solve most of these drawbacks.
 ## Dependencies and Setup
 Installing `JUnit 5` is pretty straightforward. Just add the following dependency to your pom.xml:
 
