@@ -113,69 +113,67 @@ INFO: About to execute repetition 4 of 5 for repeatedTestInGerman
 INFO: About to execute repetition 5 of 5 for repeatedTestInGerman</pre>
 </div>
 </div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="java"><span class="keyword">import</span> <span class="include">static</span> <span class="include">org.junit.jupiter.api.Assertions.assertEquals</span>;
 
-<span class="keyword">import</span> <span class="include">java.util.logging.Logger</span>;
+```java
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-<span class="keyword">import</span> <span class="include">org.junit.jupiter.api.BeforeEach</span>;
-<span class="keyword">import</span> <span class="include">org.junit.jupiter.api.DisplayName</span>;
-<span class="keyword">import</span> <span class="include">org.junit.jupiter.api.RepeatedTest</span>;
-<span class="keyword">import</span> <span class="include">org.junit.jupiter.api.RepetitionInfo</span>;
-<span class="keyword">import</span> <span class="include">org.junit.jupiter.api.TestInfo</span>;
+import java.util.logging.Logger;
 
-<span class="type">class</span> <span class="class">RepeatedTestsDemo</span> {
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.RepeatedTest;
+import org.junit.jupiter.api.RepetitionInfo;
+import org.junit.jupiter.api.TestInfo;
 
-    <span class="directive">private</span> <span class="predefined-type">Logger</span> logger = <span class="comment">// ...</span>
+class RepeatedTestsDemo {
 
-    <span class="annotation">@BeforeEach</span>
-    <span class="type">void</span> beforeEach(TestInfo testInfo, RepetitionInfo repetitionInfo) {
-        <span class="type">int</span> currentRepetition = repetitionInfo.getCurrentRepetition();
-        <span class="type">int</span> totalRepetitions = repetitionInfo.getTotalRepetitions();
-        <span class="predefined-type">String</span> methodName = testInfo.getTestMethod().get().getName();
-        logger.info(<span class="predefined-type">String</span>.format(<span class="string"><span class="delimiter">"</span><span class="content">About to execute repetition %d of %d for %s</span><span class="delimiter">"</span></span>, <span class="comment">//</span>
+    private Logger logger = // ...
+
+    @BeforeEach
+    void beforeEach(TestInfo testInfo, RepetitionInfo repetitionInfo) {
+        int currentRepetition = repetitionInfo.getCurrentRepetition();
+        int totalRepetitions = repetitionInfo.getTotalRepetitions();
+        String methodName = testInfo.getTestMethod().get().getName();
+        logger.info(String.format("About to execute repetition %d of %d for %s", //
             currentRepetition, totalRepetitions, methodName));
     }
 
-    <span class="annotation">@RepeatedTest</span>(<span class="integer">10</span>)
-    <span class="type">void</span> repeatedTest() {
-        <span class="comment">// ...</span>
+    @RepeatedTest(10)
+    void repeatedTest() {
+        // ...
     }
 
-    <span class="annotation">@RepeatedTest</span>(<span class="integer">5</span>)
-    <span class="type">void</span> repeatedTestWithRepetitionInfo(RepetitionInfo repetitionInfo) {
-        assertEquals(<span class="integer">5</span>, repetitionInfo.getTotalRepetitions());
+    @RepeatedTest(5)
+    void repeatedTestWithRepetitionInfo(RepetitionInfo repetitionInfo) {
+        assertEquals(5, repetitionInfo.getTotalRepetitions());
     }
 
-    <span class="annotation">@RepeatedTest</span>(value = <span class="integer">1</span>, name = <span class="string"><span class="delimiter">"</span><span class="content">{displayName} {currentRepetition}/{totalRepetitions}</span><span class="delimiter">"</span></span>)
-    <span class="annotation">@DisplayName</span>(<span class="string"><span class="delimiter">"</span><span class="content">Repeat!</span><span class="delimiter">"</span></span>)
-    <span class="type">void</span> customDisplayName(TestInfo testInfo) {
-        assertEquals(testInfo.getDisplayName(), <span class="string"><span class="delimiter">"</span><span class="content">Repeat! 1/1</span><span class="delimiter">"</span></span>);
+    @RepeatedTest(value = 1, name = "{displayName} {currentRepetition}/{totalRepetitions}")
+    @DisplayName("Repeat!")
+    void customDisplayName(TestInfo testInfo) {
+        assertEquals(testInfo.getDisplayName(), "Repeat! 1/1");
     }
 
-    <span class="annotation">@RepeatedTest</span>(value = <span class="integer">1</span>, name = RepeatedTest.LONG_DISPLAY_NAME)
-    <span class="annotation">@DisplayName</span>(<span class="string"><span class="delimiter">"</span><span class="content">Details...</span><span class="delimiter">"</span></span>)
-    <span class="type">void</span> customDisplayNameWithLongPattern(TestInfo testInfo) {
-        assertEquals(testInfo.getDisplayName(), <span class="string"><span class="delimiter">"</span><span class="content">Details... :: repetition 1 of 1</span><span class="delimiter">"</span></span>);
+    @RepeatedTest(value = 1, name = RepeatedTest.LONG_DISPLAY_NAME)
+    @DisplayName("Details...")
+    void customDisplayNameWithLongPattern(TestInfo testInfo) {
+        assertEquals(testInfo.getDisplayName(), "Details... :: repetition 1 of 1");
     }
 
-    <span class="annotation">@RepeatedTest</span>(value = <span class="integer">5</span>, name = <span class="string"><span class="delimiter">"</span><span class="content">Wiederholung {currentRepetition} von {totalRepetitions}</span><span class="delimiter">"</span></span>)
-    <span class="type">void</span> repeatedTestInGerman() {
-        <span class="comment">// ...</span>
+    @RepeatedTest(value = 5, name = "Wiederholung {currentRepetition} von {totalRepetitions}")
+    void repeatedTestInGerman() {
+        // ...
     }
 
-}</code></pre>
-</div>
-</div>
+}
+```
 <div class="paragraph">
 <p>When using the <code>ConsoleLauncher</code> or the <code>junitPlatformTest</code> Gradle plugin with the
 unicode theme enabled, execution of <code>RepeatedTestsDemo</code> results in the following output
 to the console.</p>
 </div>
-<div class="literalblock">
-<div class="content">
-<pre>├─ RepeatedTestsDemo ✔
+```
+├─ RepeatedTestsDemo ✔
 │  ├─ repeatedTest() ✔
 │  │  ├─ repetition 1 of 10 ✔
 │  │  ├─ repetition 2 of 10 ✔
@@ -202,8 +200,5 @@ to the console.</p>
 │     ├─ Wiederholung 2 von 5 ✔
 │     ├─ Wiederholung 3 von 5 ✔
 │     ├─ Wiederholung 4 von 5 ✔
-│     └─ Wiederholung 5 von 5 ✔</pre>
-</div>
-</div>
-</div>
-</div>
+│     └─ Wiederholung 5 von 5 ✔
+```
