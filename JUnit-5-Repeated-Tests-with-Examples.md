@@ -172,6 +172,7 @@ class RepeatedTestsDemo {
 unicode theme enabled, execution of <code>RepeatedTestsDemo</code> results in the following output
 to the console.</p>
 </div>
+
 ```
 ├─ RepeatedTestsDemo ✔
 │  ├─ repeatedTest() ✔
