@@ -6,7 +6,7 @@ There’s only one slightly different in how is defined the assertThat assertion
 
 Let’s start with the assertEquals one.
 
-### assertEquals
+## assertEquals
 The assertEquals assertion verifies that the expected and the actual values are equal:
 ```java
 @Test
