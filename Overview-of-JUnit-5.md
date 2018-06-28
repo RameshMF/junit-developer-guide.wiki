@@ -17,7 +17,7 @@ _JUnit 5_ requires _Java 8_ (or higher) at runtime. However, you can still test 
 ### How to Run JUnit 4 Tests on the JUnit Platform
 Just make sure that the _junit-vintage-engine_ artifact is in your test runtime path. In that case JUnit 3 and JUnit 4 tests will automatically be picked up by the JUnit Platform launcher.
 
-How to migrate JUnit 4 to JUnit 5?
+## How to migrate JUnit 4 to JUnit 5?
 
 **JUnit** provides a gentle migration path via a **JUnit 
 ** Vintage test engine which allows existing tests based on **JUnit 3** and **JUnit 4** to be executed using the JUnit Platform infrastructure. Since all classes and annotations specific to JUnit Jupiter reside under a new org.junit.jupiter base package, having both JUnit 4 and JUnit Jupiter in the classpath does not lead to any conflicts.
