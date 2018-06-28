@@ -52,42 +52,46 @@ class StandardTests {
 ```
 ## Examples of Test Class and Test Methods
 ```java
-public class AppTest {
-	
+package com.javadevelopersguide.junit5;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import org.junit.jupiter.api.Test;
+
+public class JUnit5Tests {
+
 	@BeforeAll
-	static void setup(){
+	static void setup() {
 		System.out.println("@BeforeAll executed");
 	}
-	
+
 	@BeforeEach
-	void setupThis(){
+	void setupThis() {
 		System.out.println("@BeforeEach executed");
 	}
-	
+
 	@Tag("DEV")
 	@Test
-    void testCalcOne() 
-	{
+	void testCalcOne() {
 		System.out.println("======TEST ONE EXECUTED=======");
-		Assertions.assertEquals( 4 , Calculator.add(2, 2));
-    }
-	
+		Assertions.assertEquals(4, Calculator.add(2, 2));
+	}
+
 	@Tag("PROD")
 	@Disabled
 	@Test
-    void testCalcTwo() 
-	{
+	void testCalcTwo() {
 		System.out.println("======TEST TWO EXECUTED=======");
-		Assertions.assertEquals( 6 , Calculator.add(2, 4));
-    }
-	
+		Assertions.assertEquals(6, Calculator.add(2, 4));
+	}
+
 	@AfterEach
-	void tearThis(){
+	void tearThis() {
 		System.out.println("@AfterEach executed");
 	}
-	
+
 	@AfterAll
-	static void tear(){
+	static void tear() {
 		System.out.println("@AfterAll executed");
 	}
 }
