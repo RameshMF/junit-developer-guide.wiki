@@ -17,6 +17,35 @@ _JUnit 5_ requires _Java 8_ (or higher) at runtime. However, you can still test 
 ### How to Run JUnit 4 Tests on the JUnit Platform
 Just make sure that the _junit-vintage-engine_ artifact is in your test runtime path. In that case JUnit 3 and JUnit 4 tests will automatically be picked up by the JUnit Platform launcher.
 
+## Dependencies and Setup
+Installing `JUnit 5` is pretty straightforward. Just add the following dependency to your pom.xml:
+
+```xml
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter-engine</artifactId>
+    <version>5.1.0</version>
+    <scope>test</scope>
+</dependency>
+```
+However, at the moment no IDEs support JUnit 5 yet, so you will also have to specify a build script:
+```xml
+<plugin>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>2.19.1</version>
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-surefire-provider</artifactId>
+            <version>1.0.2</version>
+        </dependency>
+    </dependencies>
+</plugin>
+```
+It is important to note that this version requires Java 8 to work.
+
+When creating a test, make sure you import org.junit.jupiter.api.Test, not org.junit.Test. Also, the test methods no longer need to be public; package local will do.
+
 ## How to migrate JUnit 4 to JUnit 5?
 
 **JUnit** provides a gentle migration path via a **JUnit 
