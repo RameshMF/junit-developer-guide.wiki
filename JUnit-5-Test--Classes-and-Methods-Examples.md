@@ -1,0 +1,94 @@
+<p>A <em>test method</em> is any instance method that is directly or meta-annotated with <code>@Test</code>,
+<code>@RepeatedTest</code>, <code>@ParameterizedTest</code>, <code>@TestFactory</code>, or <code>@TestTemplate</code>. 
+
+A <em>test class</em>
+is any top level or static member class that contains at least one test method.</p>
+
+## A Standard Test Class and Methods
+```java
+import static org.junit.jupiter.api.Assertions.fail;
+
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+
+class StandardTests {
+
+    @BeforeAll
+    static void initAll() {
+    }
+
+    @BeforeEach
+    void init() {
+    }
+
+    @Test
+    void succeedingTest() {
+    }
+
+    @Test
+    void failingTest() {
+        fail("a failing test");
+    }
+
+    @Test
+    @Disabled("for demonstration purposes")
+    void skippedTest() {
+        // not executed
+    }
+
+    @AfterEach
+    void tearDown() {
+    }
+
+    @AfterAll
+    static void tearDownAll() {
+    }
+
+}
+```
+## Examples of Test Class and Test Methods
+```java
+public class AppTest {
+	
+	@BeforeAll
+	static void setup(){
+		System.out.println("@BeforeAll executed");
+	}
+	
+	@BeforeEach
+	void setupThis(){
+		System.out.println("@BeforeEach executed");
+	}
+	
+	@Tag("DEV")
+	@Test
+    void testCalcOne() 
+	{
+		System.out.println("======TEST ONE EXECUTED=======");
+		Assertions.assertEquals( 4 , Calculator.add(2, 2));
+    }
+	
+	@Tag("PROD")
+	@Disabled
+	@Test
+    void testCalcTwo() 
+	{
+		System.out.println("======TEST TWO EXECUTED=======");
+		Assertions.assertEquals( 6 , Calculator.add(2, 4));
+    }
+	
+	@AfterEach
+	void tearThis(){
+		System.out.println("@AfterEach executed");
+	}
+	
+	@AfterAll
+	static void tear(){
+		System.out.println("@AfterAll executed");
+	}
+}
+```
