@@ -1,0 +1,46 @@
+## What is JUnit 5?
+Unlike previous versions of JUnit, JUnit 5 is composed of several different modules from three different sub-projects.
+```
+JUnit 5 = JUnit Platform + JUnit Jupiter + JUnit Vintage
+```
+### JUnit Platform
+The JUnit Platform serves as a foundation for launching testing frameworks on the JVM. It also defines the TestEngine API for developing a testing framework that runs on the platform. Furthermore, the platform provides a Console Launcher to launch the platform from the command line and build plugins for Gradle and Maven as well as a JUnit 4 based Runner for running any TestEngine on the platform.
+### JUnit Jupiter 
+JUnit Jupiter is the combination of the new programming model and extension model for writing tests and extensions in JUnit 5. The Jupiter sub-project provides a TestEngine for running Jupiter based tests on the platform.
+
+### JUnit Vintage
+JUnit Vintage provides a TestEngine for running JUnit 3 and JUnit 4 based tests on the platform.
+
+### Supported Java Versions
+_JUnit 5_ requires _Java 8_ (or higher) at runtime. However, you can still test code that has been compiled with previous versions of the JDK.
+
+### How to Run JUnit 4 Tests on the JUnit Platform
+Just make sure that the _junit-vintage-engine_ artifact is in your test runtime path. In that case JUnit 3 and JUnit 4 tests will automatically be picked up by the JUnit Platform launcher.
+
+How to migrate JUnit 4 to JUnit 5?
+
+**JUnit** provides a gentle migration path via a **JUnit 
+** Vintage test engine which allows existing tests based on **JUnit 3** and **JUnit 4** to be executed using the JUnit Platform infrastructure. Since all classes and annotations specific to JUnit Jupiter reside under a new org.junit.jupiter base package, having both JUnit 4 and JUnit Jupiter in the classpath does not lead to any conflicts.
+
+It is therefore safe to maintain existing JUnit 4 tests alongside JUnit Jupiter tests. Furthermore, since the JUnit team will continue to provide maintenance and bug fix releases for the JUnit 4.x baseline, developers have plenty of time to migrate to JUnit Jupiter on their own schedule.
+
+### Migration Tips
+The following are things you have to watch out for when migrating existing JUnit 4 tests to JUnit Jupiter.
+
+* Annotations reside in the `org.junit.jupiter.api` package.
+
+* Assertions reside in `org.junit.jupiter.api.Assertions`.
+
+* Assumptions reside in `org.junit.jupiter.api.Assumptions`.
+
+* `@Before` and `@After` no longer exist; use `@BeforeEach` and `@AfterEach` instead.
+
+* `@BeforeClass` and `@AfterClass` no longer exist; use `@BeforeAll` and `@AfterAll` instead.
+
+* `@Ignore` no longer exists: use `@Disabled` instead.
+
+* `@Category` no longer exists; use `@Tag` instead.
+
+* @RunWith no longer exists; superseded by `@ExtendWith`.
+
+* `@Rule` and `@ClassRule` no longer exist; superseded by `@ExtendWith`; see the following section for partial rule support.
