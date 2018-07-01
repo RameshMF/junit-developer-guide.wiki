@@ -1,8 +1,24 @@
-The assertions are available for all primitive types, Objects, and arrays (either of primitives or Objects).
+In this post, we will learn all the Assert statements available in _JUnit 4_.
+
+The assertions are available for all _primitive types, Objects, and arrays (either of primitives or Objects)_.
 
 The parameters order, within the assertion, is the expected value followed by the actual value; optionally the first parameter can be a String message that represents the message output of the evaluated condition.
 
 There’s only one slightly different in how is defined the assertThat assertions, but we’ll cover it later on.
+
+List of Assert statements available in JUnit 4.
+```java
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
+```
+Let's discuss each asserts with an example.
 
 Let’s start with the assertEquals one.
 
