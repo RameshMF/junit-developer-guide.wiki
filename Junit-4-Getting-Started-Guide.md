@@ -1,16 +1,16 @@
-This small example shows you how to write a unit test. You need to have a JDK installed and a text editor. (In general it is recommended to use a build tool for building your software and running the tests.)
-Let's create simple maven project to demonstrate how to create JUnit test cases.
+## Overview
+This getting started guide shows you how to write a unit test. We will create a simple maven project to demonstrate how to create JUnit test cases.
 
-### Simple Maven Project
+## Create Simple Maven Project
 
-Let's create a simple maven project.
+Let's create a simple maven project. To create simple maven project by executing below command:
 ```
 mvn archetype:generate
 -DgroupId=org.yourcompany.project
 -DartifactId=application
 ```
-
-### Project Packaging Structure
+After maven project build success, maven will create default folder structure.
+## Project Packaging Structure
 
 * src/main/java – Java Source code packages and classes
 * src/main/resources – NON-Java Resources, such as property files and Spring configuration
@@ -38,7 +38,7 @@ mvn archetype:generate
         │               └── CalculatorTest.java
         └── resources
 ```
-### Update JUnit dependencies in pom.xml file
+## Update JUnit Dependencies in pom.xml File
 
 ```xml
 <dependency>
@@ -50,10 +50,6 @@ mvn archetype:generate
 ```
 
 ## Create Calculator.java class
-
-Two steps required to create simple test case.
-1. Annotate a method with `@org.junit.Test`
-2. When you want to check equality, import org.junit.Assert.* statically, call assertEquals() and pass expected and actual values.
 
 ```java
 package com.developersguide.junit;
@@ -70,6 +66,9 @@ public class Calculator {
 ```
 
 ## Create a test
+Two steps required to create a simple test case.
+1. Annotate a method with `@org.junit.Test`
+2. When you want to check equality, import org.junit.Assert.* statically, call assertEquals() and pass expected and actual values.
 
 ```java
 import static org.junit.Assert.assertEquals;
@@ -140,3 +139,12 @@ Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
 [INFO] Final Memory: 11M/28M
 [INFO] ------------------------------------------------------------------------
 ```
+## Conclusion
+In this guide, we have learned the how to write simple JUnit test case by creating a maven project.
+You can apply more asserts to this examples and have a hands-on experience.
+The source code available for this guide on [GitHub](https://github.com/RameshMF/junit-developer-guide/tree/master/junit-getting-started).
+
+On GitHub, there is a multi-module project and this getting started project is a module of it.
+
+Diagram here
+
