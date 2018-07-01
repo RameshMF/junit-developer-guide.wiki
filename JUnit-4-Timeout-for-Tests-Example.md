@@ -4,7 +4,7 @@ In this example, We will learn if a test is taking longer than a defined “time
 Tests that 'runaway' or take too long, can be automatically failed.  There are two options for implementing this behavior:
 
 * Timeout parameter on @Test Annotation (applies to test method)
-* Timeout Rule (applies to all test cases in the test class)
+* Global Timeout Management with JUnit Foundation
 ### Timeout parameter on @Test Annotation (applies to test method)
 You can optionally specify a timeout in milliseconds to cause a test method to fail if it takes longer than that number of milliseconds.  If the time limit is exceeded, then the failure is triggered by an `Exception` being thrown:
 
