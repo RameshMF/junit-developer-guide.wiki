@@ -1,10 +1,15 @@
+## 1. Overview
+In this post, we will discuss the standard basic JUnit 5 template.
+This post also explains the basic usage of JUnit 5 annotations.
+The following templates are a good starting point. Copy/paste and edit these templates to suit your coding style.
+
 <p>A <em>test method</em> is any instance method that is directly or meta-annotated with <code>@Test</code>,
 <code>@RepeatedTest</code>, <code>@ParameterizedTest</code>, <code>@TestFactory</code>, or <code>@TestTemplate</code>. 
 
 A <em>test class</em>
 is any top level or static member class that contains at least one test method.</p>
 
-## A Standard Test Class and Methods
+## 2. A Standard Test Class and Methods
 ```java
 import static org.junit.jupiter.api.Assertions.fail;
 
@@ -96,3 +101,5 @@ public class JUnit5Tests {
 	}
 }
 ```
+## 3. Conclusion
+In this post, we have seen basic JUnit 5 template and usage of basic JUnit 5 annotations.
