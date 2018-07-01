@@ -1,5 +1,10 @@
+## 1. Overview
+We use @Ignore annotation is used to disable or ignore the tests in JUnit 4.JUnit 5 provides @Disabled annotation to disable test class or test methods.
+
+## 2. JUnit Disabling Tests Example
 Entire test classes or individual test methods may be disabled via the @Disabled annotation, via one of the annotations discussed in Conditional Test Execution, or via a custom ExecutionCondition.
-Here’s a `@Disabled` test class.
+### 2.1 Disable Test Class 
+Use `@Disabled` annotation to disable entire test class.
 ```java
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -11,7 +16,9 @@ class DisabledClassDemo {
     }
 }
 ```
-And here’s a test class that contains a `@Disabled` test method.
+### 2.1 Disable Test Method
+Use `@Disabled` annotation to disable entire test method.
+
 ```java
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -29,7 +36,7 @@ class DisabledTestsDemo {
 }
 ```
 
-## More Examples
+### 2.3 More Examples
 ```java
 package com.javadevelopersguide.junit5;
 
@@ -64,3 +71,5 @@ class DisabledClassDemo {
     }
 }
 ```
+3. Conclusion
+In this post,we used `@Ignore` annotation to disable or ignore the tests in JUnit 5. We can disable either class or test method.
