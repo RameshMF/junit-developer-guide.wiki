@@ -1,5 +1,7 @@
 ## Overview
-This getting started guide shows you how to write a unit test. We will create a simple maven project to demonstrate how to create JUnit test cases.
+In this post,we will create a simple maven project to demonstrate how to create _JUnit 5_ test cases.
+We will see how to run a JUnit 5 example with Maven and also learn new JUnit 5 features.
+JUnit 5 supports JDK 8 and above so make sure that the minimum JDK 8 is installed.
 
 ## Create Simple Maven Project
 
@@ -7,7 +9,7 @@ Let's create a simple maven project. To create simple maven project by executing
 ```
 mvn archetype:generate
 -DgroupId=org.yourcompany.project
--DartifactId=application
+-DartifactId=junit5-maven
 ```
 After maven project build success, maven will create default folder structure.
 ## Project Packaging Structure
@@ -20,6 +22,7 @@ After maven project build success, maven will create default folder structure.
 * src/test/java – Test Source code packages and classes
 * src/test/resources – NON-Java Resources, such as property files and Spring configuration
 
+Create package structure as given below:
 ```
 ── pom.xml
 └── src
@@ -28,123 +31,209 @@ After maven project build success, maven will create default folder structure.
     │   │   └── com
     │   │       └── javadevelopersguide
     │   │           └── junit
-    │   │               └── Calculator.java
+    │   │               └── App.java
     │   ├── resources
     └── test
         ├── java
         │   └── com
         │       └── javadevelopersguide
         │           └── junit
-        │               └── CalculatorTest.java
+        │               └── AppTest.java
         └── resources
 ```
-## Update JUnit Dependencies in pom.xml File
-
+## 3. JUnit 5 Maven Dependency
+There are 2 dependencies we need to specify in the pom.xml file in order to run JUnit 5 with Maven:
+JUnit 5 library dependency for annotations, assertions, etc.
+JUnit 5 maven surefire provider which is used during the test phase of the build lifecycle to execute the unit tests of an application.
+### 3.1. JUnit 5 Library Dependency
+The minimum JUnit 5 Maven dependency is: junit-jupiter-engine
 ```xml
 <dependency>
-	<groupId>junit</groupId>
-	<artifactId>junit</artifactId>
-	<version>4.12</version>
-	<scope>test</scope>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter-engine</artifactId>
+    <version>5.0.0</version>
+    <scope>test</scope>
 </dependency>
 ```
-
-## Create Calculator.java class
-
-```java
-package com.developersguide.junit;
-
-public class Calculator {
-	public int evaluate(String expression) {
-		int sum = 0;
-		for (String summand : expression.split("\\+"))
-			sum += Integer.valueOf(summand);
-		return sum;
-	}
-
-}
+### 3.2. JUnit 5 Maven Surefire Provider
+```xml
+<plugin>
+    <artifactId>maven-surefire-plugin</artifactId>
+    <version>2.19</version>
+    <dependencies>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-surefire-provider</artifactId>
+            <version>1.0.0</version>
+        </dependency>
+    </dependencies>
+</plugin>
+```
+### 3.3. The Full pom.xml File
+We can come up with the full pom.xml file as following:
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+   <modelVersion>4.0.0</modelVersion>
+ 
+   <groupId>com.mycompany</groupId>
+   <artifactId>junit5-maven</artifactId>
+   <version>1.0-SNAPSHOT</version>
+   <packaging>jar</packaging>
+ 
+   <properties>
+      <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+      <java.version>1.8</java.version>
+      <junit.version>4.12</junit.version>
+      <junit.jupiter.version>5.0.0</junit.jupiter.version>
+      <junit.vintage.version>${junit.version}.0</junit.vintage.version>
+      <junit.jupiter.version>5.0.0</junit.jupiter.version>
+      <junit.platform.version>1.0.0</junit.platform.version>
+   </properties>
+ 
+   <build>
+      <plugins>
+         <plugin>
+            <artifactId>maven-compiler-plugin</artifactId>
+            <version>3.1</version>
+            <configuration>
+               <source>${java.version}</source>
+               <target>${java.version}</target>
+            </configuration>
+         </plugin>
+         <plugin>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>2.19</version>
+            <dependencies>
+               <dependency>
+                  <groupId>org.junit.platform</groupId>
+                  <artifactId>junit-platform-surefire-provider</artifactId>
+                  <version>${junit.platform.version}</version>
+               </dependency> 
+            </dependencies>
+         </plugin>
+      </plugins>
+   </build>
+ 
+   <dependencies>
+      <dependency>
+         <groupId>org.junit.jupiter</groupId>
+         <artifactId>junit-jupiter-engine</artifactId>
+         <version>${junit.jupiter.version}</version>
+         <scope>test</scope>
+      </dependency>
+      <!-- To run tests on IDE such as Eclipse, Intellij -->
+      <dependency>
+         <groupId>junit</groupId>
+         <artifactId>junit</artifactId>
+         <version>${junit.version}</version>
+         <scope>test</scope>
+      </dependency>
+      <dependency>
+         <groupId>org.junit.platform</groupId>
+         <artifactId>junit-platform-runner</artifactId>
+         <version>${junit.platform.version}</version>
+         <scope>test</scope>
+      </dependency>
+      <dependency>
+         <groupId>org.junit.vintage</groupId>
+         <artifactId>junit-vintage-engine</artifactId>
+         <version>${junit.vintage.version}</version>
+         <scope>test</scope>
+      </dependency>
+   </dependencies>
+ 
+</project>
 ```
 
-## Create a test
-Two steps required to create a simple test case.
-1. Annotate a method with `@org.junit.Test`
-2. When you want to check equality, import org.junit.Assert.* statically, call assertEquals() and pass expected and actual values.
+## 4. Create BasicSalaryCalculator.java class
 
 ```java
-import static org.junit.Assert.assertEquals;
-import org.junit.Test;
+public class BasicSalaryCalculator {
+  private double basicSalary;
 
-public class CalculatorTest {
-  @Test
-  public void evaluatesExpression() {
-    Calculator calculator = new Calculator();
-    int sum = calculator.evaluate("1+2+3");
-    assertEquals(6, sum);
+  public double getBasicSalary() {
+    return basicSalary;
+  }
+
+  public void setBasicSalary(double basicSalary) {
+    if (basicSalary < 0) {
+      throw new IllegalArgumentException("Negative salary is invalid.");
+    }
+    this.basicSalary = basicSalary;
+  }
+
+  public double getGrossSalary() {
+    return this.basicSalary + getSocialInsurance() + getAdditionalBonus();
+  }
+
+  public double getSocialInsurance() {
+    return this.basicSalary * 25 / 100;
+  }
+
+  public double getAdditionalBonus() {
+    return this.basicSalary / 10;
   }
 }
 ```
+5.Create BasicSalaryCalculatorTest.java Class
+```java
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 
-## Run the test
+public class BasicSalaryCalculatorTest {
+  private BasicSalaryCalculator basicSalaryCalculator;
 
-Run the test using maven from the command line
+  @BeforeEach
+  void init() {
+    basicSalaryCalculator = new BasicSalaryCalculator();
+  }
+
+  @Test
+  void testBasicSalaryWithValidSalary() {
+    double basicSalary = 4000;
+    basicSalaryCalculator.setBasicSalary(basicSalary);
+
+    double expectedSocialInsurance = basicSalary * 0.25;
+    assertEquals(expectedSocialInsurance, basicSalaryCalculator.getSocialInsurance());
+
+    double expectedAddionalBonus = basicSalary * 0.1;
+    assertEquals(expectedAddionalBonus, basicSalaryCalculator.getAdditionalBonus());
+
+    double expectedGross = basicSalary + expectedSocialInsurance + expectedAddionalBonus;
+    assertEquals(expectedGross, basicSalaryCalculator.getGrossSalary());
+
+  }
+
+  @DisplayName("Test BasicSalaryCalculator with invalid salary")
+  @Test
+  void testBasicSalaryWithInValidSalary() {
+
+    double basicSalary = -100;
+    assertThrows(IllegalArgumentException.class, () -> {
+      basicSalaryCalculator.setBasicSalary(basicSalary);
+    });
+
+  }
+
+  @AfterEach
+  void tearDown() {
+    basicSalaryCalculator = null;
+  }
+}
+```
+## 6. Run JUnit 5 Tests with Maven
+To run JUnit 5 with Maven, we simply open the terminal, go the project directory and issue the command:
 ```
 mvn test
 ```
 
-Output
+## 7. Conclusion
+This example has illustrated how to setup and run JUnit 5 with Maven by a simple example. We just need one dependency and one JUnit 5 Maven Surefire plugin, and running JUnit 5 with Maven will be the same with previous versions of JUnit.
 
-```
-[INFO] Scanning for projects...
-[INFO]
-[INFO] ------------------------------------------------------------------------
-[INFO] Building junit-getting-started 0.0.1-SNAPSHOT
-[INFO] ------------------------------------------------------------------------
-[INFO]
-[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ junit-getting-started ---
-[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources, i.e. build is platform dependent!
-[INFO] Copying 0 resource
-[INFO]
-[INFO] --- maven-compiler-plugin:3.1:compile (default-compile) @ junit-getting-started ---
-[INFO] Changes detected - recompiling the module!
-[WARNING] File encoding has not been set, using platform encoding Cp1252, i.e. build is platform dependent!
-[INFO] Compiling 1 source file to E:\Git_Work\junit-developers-guide\junit-getting-started\target\classes
-[INFO]
-[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ junit-getting-started ---
-[WARNING] Using platform encoding (Cp1252 actually) to copy filtered resources, i.e. build is platform dependent!
-[INFO] Copying 0 resource
-[INFO]
-[INFO] --- maven-compiler-plugin:3.1:testCompile (default-testCompile) @ junit-getting-started ---
-[INFO] Changes detected - recompiling the module!
-[WARNING] File encoding has not been set, using platform encoding Cp1252, i.e. build is platform dependent!
-[INFO] Compiling 1 source file to E:\Git_Work\junit-developers-guide\junit-getting-started\target\test-classes
-[INFO]
-[INFO] --- maven-surefire-plugin:2.12.4:test (default-test) @ junit-getting-started ---
-[INFO] Surefire report directory: E:\Git_Work\junit-developers-guide\junit-getting-started\target\surefire-reports
-
--------------------------------------------------------
- T E S T S
--------------------------------------------------------
-Running com.developersguide.junit.CalculatorTest
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 sec
-
-Results :
-
-Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
-
-[INFO] ------------------------------------------------------------------------
-[INFO] BUILD SUCCESS
-[INFO] ------------------------------------------------------------------------
-[INFO] Total time: 17.022 s
-[INFO] Finished at: 2018-06-27T21:49:29+05:30
-[INFO] Final Memory: 11M/28M
-[INFO] ------------------------------------------------------------------------
-```
-## Conclusion
-In this guide, we have learned the how to write simple JUnit test case by creating a maven project.
-You can apply more asserts to this examples and have a hands-on experience.
-The source code available for this guide on [GitHub](https://github.com/RameshMF/junit-developer-guide/tree/master/junit-getting-started).
-
-On GitHub, there is a multi-module project and this getting started project is a module of it.
-
-Diagram here
 
