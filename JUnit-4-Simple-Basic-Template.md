@@ -1,6 +1,10 @@
+## Overview
+In this post, we will see the JUnit 4 basic template that all the JUnit test cases follow.
+This post also explains the basic usage of JUnit annotations.
+
 The following templates are a good starting point. Copy/paste and edit these templates to suit your coding style.
 
-SampleTest is a basic test template:
+## SampleTest is a Basic Test Template
 ```java
 import org.junit.*;
 import static org.junit.Assert.*;
