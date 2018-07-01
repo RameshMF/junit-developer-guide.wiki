@@ -1,6 +1,66 @@
+## Overview
+In this guide, we will learn how to run multiple Test Classes at a time.
 Using `Suite` as a runner allows you to manually build a suite containing tests from many classes. It is the JUnit 4 equivalent of the JUnit 3.8.x `static Test suite()` method. To use it, annotate a class with `@RunWith(Suite.class)` and `@SuiteClasses(TestClass1.class, ...)`. When you run this class, it will run all the tests in all the suite classes.
 
+Let's create a simple maven project and demonstrate usage of Suite.
+
+## Create Simple Maven Project
+
+Let's create a simple maven project. Create simple maven project by executing below command:
+```
+mvn archetype:generate
+-DgroupId=org.yourcompany.project
+-DartifactId=application
+```
+After maven project builds success, maven will create default folder structure.
+## Project Packaging Structure
+
+* src/main/java – Java Source code packages and classes
+* src/main/resources – NON-Java Resources, such as property files and Spring configuration
+
+**Test**
+
+* src/test/java – Test Source code packages and classes
+* src/test/resources – NON-Java Resources, such as property files and Spring configuration
+
+Let's create package and classes as per below packaging structure.
+```
+── pom.xml
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── javadevelopersguide
+    │   │           └── junit
+    |   │               └── Login.java
+    |   │               └── LoginService.java
+    |   │               └── User.java
+    |   │               └── UserService.java
+    │   ├── resources
+    └── test
+        ├── java
+        │   └── com
+        │       └── javadevelopersguide
+        │           └── junit
+        │               └── LoginServiceTest.java
+        │               └── UserServiceTest.java
+        │               └── SuiteTest.java
+        └── resources
+```
+## Update JUnit Dependencies in pom.xml File
+
+```xml
+<dependency>
+	<groupId>junit</groupId>
+	<artifactId>junit</artifactId>
+	<version>4.12</version>
+	<scope>test</scope>
+</dependency>
+```
+
 Let's create login service and user service features, then test both the features as a suite.
+
+
 ## Create LoginService.java and LoginServiceTest.java
 
 ### LoginService.java
@@ -141,3 +201,11 @@ public class SuiteTest {
 
 }
 ```
+## Conclusion
+In this guide, we have learned the how to create Test Suite for multiple Test Classes by creating a maven project. 
+The source code available for this guide on [GitHub](https://github.com/RameshMF/junit-developer-guide/tree/master/junit-suite-tests-examples).
+On GitHub, there is a multi-module project and this getting started project is a module of it.
+
+GitHub Repository: [JUnit Developers Guide](https://github.com/RameshMF/junit-developer-guide)
+
+Diagram here
