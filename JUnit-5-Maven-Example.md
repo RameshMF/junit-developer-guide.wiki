@@ -178,7 +178,7 @@ public class BasicSalaryCalculator {
   }
 }
 ```
-5.Create BasicSalaryCalculatorTest.java Class
+## 5.Create BasicSalaryCalculatorTest.java Class
 ```java
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.AfterEach;
