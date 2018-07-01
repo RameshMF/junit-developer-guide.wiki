@@ -31,14 +31,14 @@ Create package structure as given below:
     │   │   └── com
     │   │       └── javadevelopersguide
     │   │           └── junit
-    │   │               └── App.java
+    │   │               └── BasicSalaryCalculator.java
     │   ├── resources
     └── test
         ├── java
         │   └── com
         │       └── javadevelopersguide
         │           └── junit
-        │               └── AppTest.java
+        │               └── BasicSalaryCalculatorTest.java
         └── resources
 ```
 ## 3. JUnit 5 Maven Dependency
