@@ -216,5 +216,6 @@ Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
 ## Conclusion
 In this guide, we have learned all the asserts that provided by JUnit 4 Framework by creating a simple maven project. You can create more test methods and apply these asserts to have a hands-on experience. The source code available for this guide on [GitHub](https://github.com/RameshMF/junit-developer-guide/tree/master/junit-assertions-examples).
 On GitHub, there is a multi-module project and this getting started project is a module of it.
+
 GitHub Repository: [JUnit 4 Developer Guide](https://github.com/RameshMF/junit-developer-guide)
 Diagram Here
