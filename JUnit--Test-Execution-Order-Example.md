@@ -38,7 +38,7 @@ public class TestMethodOrder {
 ```
 Above code will execute the test methods in the order of their names, sorted in ascending order.
 
-Conclusion
+## Conclusion
 In this guide, we learned how to execute tests in order. By default, JUnit executes tests in any order.
 The source code for this example is available on [GitHub](https://github.com/RameshMF/junit-developer-guide/tree/master/junit-test-execution-order).
 diagram here
