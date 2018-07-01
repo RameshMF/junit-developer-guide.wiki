@@ -12,7 +12,7 @@ class level, you have `@BeforeClass` and `@AfterClass`, and at the method (or te
 
 A deeper explanation of fixtures, and how they could also be implemented using `Rules` is discussed [here]( https://garygregory.wordpress.com/2011/09/25/understaning-junit-method-order-execution/).
 
-An example of usage:
+## JUnit 4 Test Fixtures Examples
 
 ### Example 1:
 ```java
