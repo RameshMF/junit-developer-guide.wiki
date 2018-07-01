@@ -71,5 +71,5 @@ class DisabledClassDemo {
     }
 }
 ```
-3. Conclusion
+## 3. Conclusion
 In this post,we used `@Ignore` annotation to disable or ignore the tests in JUnit 5. We can disable either class or test method.
