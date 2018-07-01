@@ -1,6 +1,25 @@
-JUnit Jupiter supports the following annotations for configuring tests and extending the framework.
-
+Overview
+In this post, we will see all the JUnit supporting annotations.
+_JUnit Jupiter_ supports the following annotations for configuring tests and extending the framework.
 All core annotations are located in the `org.junit.jupiter.api` package in the `junit-jupiter-api` module.
+
+* @Test
+* @ParameterizedTest
+* @RepeatedTest
+* @TestFactory
+* @TestInstance
+* @TestTemplate
+* @DisplayName
+* @BeforeEach
+* @AfterEach
+* @BeforeAll
+* @AfterAll
+* @Nested
+* @Tag
+* @Disabled
+* @ExtendWith
+
+Let's discuss each annotation with sample example.
 
 ## @Test
 Denotes that a method is a test method. Unlike JUnit 4’s _@Test_ annotation, this annotation does not declare any attributes, since test extensions in JUnit Jupiter operate based on their own dedicated annotations. Such methods are inherited unless they are overridden.
@@ -427,6 +446,8 @@ class DynamicTestsDemo {
 ```
 More detail...
 ## @TestInstance
+Used to configure the test instance lifecycle for the annotated test class. Such annotations are inherited.
+Example: If you would prefer that JUnit Jupiter execute all test methods on the same test instance, simply annotate your test class with **@TestInstance(Lifecycle.PER_CLASS)**.
 
 ## @TestTemplate
 A _@TestTemplate_ method is not a regular test case but rather a template for test cases. As such, it is designed to be invoked multiple times depending on the number of invocation contexts returned by the registered providers. Thus, it must be used in conjunction with a registered _TestTemplateInvocationContextProvider_ extension. Each invocation of a test template method behaves like the execution of a regular @Test method with full support for the same lifecycle callbacks and extensions.
