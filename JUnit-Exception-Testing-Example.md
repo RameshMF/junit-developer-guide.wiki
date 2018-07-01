@@ -1,5 +1,5 @@
-Overview
-I this guide, we will learn how to test exception thrown by methods with unexpected condition.
+## Overview
+I this guide, we will learn how to test exception thrown by methods with an unexpected condition.
 
 There is three approaches throw which we can handle an exception.
 * Expected Exceptions
@@ -98,3 +98,6 @@ public class TestExy {
 
 ```
 For an expanded discussion of the `ExpectedException` rule, see this [blog post](http://baddotrobot.com/blog/2012/03/27/expecting-exception-with-junit-rule/index.html).
+
+## Conclusion
+In this guide, we have learned the how to test exception thrown by methods.
