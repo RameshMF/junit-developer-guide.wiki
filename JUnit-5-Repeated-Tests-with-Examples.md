@@ -1,205 +1,182 @@
-<div class="sect2">
-<h3 id="writing-tests-repeated-tests"><a class="anchor" href="#writing-tests-repeated-tests"></a>3.13. Repeated Tests</h3>
-<div class="paragraph">
-<p>JUnit Jupiter provides the ability to repeat a test a specified number of times simply by
-annotating a method with <code>@RepeatedTest</code> and specifying the total number of repetitions
-desired. Each invocation of a repeated test behaves like the execution of a regular
-<code>@Test</code> method with full support for the same lifecycle callbacks and extensions.</p>
-</div>
-<div class="paragraph">
-<p>The following example demonstrates how to declare a test named <code>repeatedTest()</code> that
-will be automatically repeated 10 times.</p>
-</div>
-<div class="listingblock">
-<div class="content">
-<pre class="CodeRay highlight"><code data-lang="java"><span class="annotation">@RepeatedTest</span>(<span class="integer">10</span>)
-<span class="type">void</span> repeatedTest() {
-    <span class="comment">// ...</span>
-}</code></pre>
-</div>
-</div>
-<div class="paragraph">
-<p>In addition to specifying the number of repetitions, a custom display name can be
-configured for each repetition via the <code>name</code> attribute of the <code>@RepeatedTest</code>
-annotation. Furthermore, the display name can be a pattern composed of a combination of
-static text and dynamic placeholders. The following placeholders are currently supported.</p>
-</div>
-<div class="ulist">
-<ul>
-<li>
-<p><code>{displayName}</code>: display name of the <code>@RepeatedTest</code> method</p>
-</li>
-<li>
-<p><code>{currentRepetition}</code>: the current repetition count</p>
-</li>
-<li>
-<p><code>{totalRepetitions}</code>: the total number of repetitions</p>
-</li>
-</ul>
-</div>
-<div class="paragraph">
-<p>The default display name for a given repetition is generated based on the following
-pattern: <code>"repetition {currentRepetition} of {totalRepetitions}"</code>. Thus, the display
-names for individual repetitions of the previous <code>repeatedTest()</code> example would be:
-<code>repetition 1 of 10</code>, <code>repetition 2 of 10</code>, etc. If you would like the display name of
-the <code>@RepeatedTest</code> method included in the name of each repetition, you can define your
-own custom pattern or use the predefined <code>RepeatedTest.LONG_DISPLAY_NAME</code> pattern. The
-latter is equal to <code>"{displayName} :: repetition {currentRepetition} of
-{totalRepetitions}"</code> which results in display names for individual repetitions like
-<code>repeatedTest() :: repetition 1 of 10</code>, <code>repeatedTest() :: repetition 2 of 10</code>, etc.</p>
-</div>
-<div class="paragraph">
-<p>In order to retrieve information about the current repetition and the total number of
-repetitions programmatically, a developer can choose to have an instance of
-<code>RepetitionInfo</code> injected into a <code>@RepeatedTest</code>, <code>@BeforeEach</code>, or <code>@AfterEach</code> method.</p>
-</div>
-<div class="sect3">
-<h4 id="writing-tests-repeated-tests-examples"><a class="anchor" href="#writing-tests-repeated-tests-examples"></a>3.13.1. Repeated Test Examples</h4>
-<div class="paragraph">
-<p>The <code>RepeatedTestsDemo</code> class at the end of this section demonstrates several examples of
-repeated tests.</p>
-</div>
-<div class="paragraph">
-<p>The <code>repeatedTest()</code> method is identical to example from the previous section; whereas,
-<code>repeatedTestWithRepetitionInfo()</code> demonstrates how to have an instance of
-<code>RepetitionInfo</code> injected into a test to access the total number of repetitions for the
-current repeated test.</p>
-</div>
-<div class="paragraph">
-<p>The next two methods demonstrate how to include a custom <code>@DisplayName</code> for the
-<code>@RepeatedTest</code> method in the display name of each repetition. <code>customDisplayName()</code>
-combines a custom display name with a custom pattern and then uses <code>TestInfo</code> to verify
-the format of the generated display name. <code>Repeat!</code> is the <code>{displayName}</code> which comes
-from the <code>@DisplayName</code> declaration, and <code>1/1</code> comes from
-<code>{currentRepetition}/{totalRepetitions}</code>. In contrast,
-<code>customDisplayNameWithLongPattern()</code> uses the aforementioned predefined
-<code>RepeatedTest.LONG_DISPLAY_NAME</code> pattern.</p>
-</div>
-<div class="paragraph">
-<p><code>repeatedTestInGerman()</code> demonstrates the ability to translate display names of repeated
-tests into foreign languages — in this case German, resulting in names for individual
-repetitions such as: <code>Wiederholung 1 von 5</code>, <code>Wiederholung 2 von 5</code>, etc.</p>
-</div>
-<div class="paragraph">
-<p>Since the <code>beforeEach()</code> method is annotated with <code>@BeforeEach</code> it will get executed
-before each repetition of each repeated test. By having the <code>TestInfo</code> and
-<code>RepetitionInfo</code> injected into the method, we see that it’s possible to obtain
-information about the currently executing repeated test. Executing <code>RepeatedTestsDemo</code>
-with the <code>INFO</code> log level enabled results in the following output.</p>
-</div>
-<div class="literalblock">
-<div class="content">
-<pre>INFO: About to execute repetition 1 of 10 for repeatedTest
-INFO: About to execute repetition 2 of 10 for repeatedTest
-INFO: About to execute repetition 3 of 10 for repeatedTest
-INFO: About to execute repetition 4 of 10 for repeatedTest
-INFO: About to execute repetition 5 of 10 for repeatedTest
-INFO: About to execute repetition 6 of 10 for repeatedTest
-INFO: About to execute repetition 7 of 10 for repeatedTest
-INFO: About to execute repetition 8 of 10 for repeatedTest
-INFO: About to execute repetition 9 of 10 for repeatedTest
-INFO: About to execute repetition 10 of 10 for repeatedTest
-INFO: About to execute repetition 1 of 5 for repeatedTestWithRepetitionInfo
-INFO: About to execute repetition 2 of 5 for repeatedTestWithRepetitionInfo
-INFO: About to execute repetition 3 of 5 for repeatedTestWithRepetitionInfo
-INFO: About to execute repetition 4 of 5 for repeatedTestWithRepetitionInfo
-INFO: About to execute repetition 5 of 5 for repeatedTestWithRepetitionInfo
-INFO: About to execute repetition 1 of 1 for customDisplayName
-INFO: About to execute repetition 1 of 1 for customDisplayNameWithLongPattern
-INFO: About to execute repetition 1 of 5 for repeatedTestInGerman
-INFO: About to execute repetition 2 of 5 for repeatedTestInGerman
-INFO: About to execute repetition 3 of 5 for repeatedTestInGerman
-INFO: About to execute repetition 4 of 5 for repeatedTestInGerman
-INFO: About to execute repetition 5 of 5 for repeatedTestInGerman</pre>
-</div>
-</div>
+## 1. Overview
+In this quick guide, we are going to look at the `@RepeatedTest` annotation introduced in JUnit 5. It provides us a powerful way to write any test that we want to repeat several times.
 
+## 2. Maven Dependencies and Setup
+The first thing to note is that JUnit 5 needs Java 8 to run. Having said that, let’s have a look at the Maven dependency:
+```xml
+<dependency>
+    <groupId>org.junit.jupiter</groupId>
+    <artifactId>junit-jupiter-engine</artifactId>
+    <version>5.1.0</version>
+    <scope>test</scope>
+</dependency>
+```
+This is the main JUnit 5 dependency that we need to add to write our tests. Check out the latest version of the artifact here.
+
+## 3. A Simple @RepeatedTest Example
+Creating a repeated test is simple – just add the @RepeatedTest annotation on top of the test method:
+```java
+@RepeatedTest(3)
+void repeatedTest(TestInfo testInfo) {
+    System.out.println("Executing repeated test");
+  
+    assertEquals(2, Math.addExact(1, 1), "1 + 1 should equal 2");
+}
+```
+Note that instead of standard _@Test_ annotation, we are using _@RepeatedTest_ for our unit test. The above test will be executed three times as if the same test was written three times.
+
+The test reports (the report files or the results in the JUnit tab of your IDE) will display all the executions:
+
+```
+repetition 1 of 3(repeatedTest(TestInfo))
+repetition 2 of 3(repeatedTest(TestInfo))
+repetition 3 of 3(repeatedTest(TestInfo))
+```
+## 4. Lifecycle Support for @RepeatedTest
+Each execution of the @RepeatedTest will behave like a regular @Test having full JUnit test life cycle support. Meaning that, during each execution, the @BeforeEach and @AfterEach methods will be called. To demonstrate this, just add the appropriate methods in the test class:
+
+```java
+@BeforeEach
+void beforeEachTest() {
+    System.out.println("Before Each Test");
+}
+
+@AfterEach
+void afterEachTest() {
+    System.out.println("After Each Test");
+    System.out.println("=====================");
+}
+```
+If we run our previous test, the results will be displayed on the console:
+
+```
+Before Each Test
+Executing repeated test
+After Each Test
+=====================
+Before Each Test
+Executing repeated test
+After Each Test
+=====================
+Before Each Test
+Executing repeated test
+After Each Test
+=====================
+```
+As we can see, the _@BeforeEach_ and _@AfterEach_ methods are called around each execution.
+
+## 5. Configuring the Test Name
+In the first example, we have observed that the output of the test report does not contain any identifiers. This can be configured further using the name attribute:
+
+```java
+@RepeatedTest(value = 3, name = RepeatedTest.LONG_DISPLAY_NAME)
+void repeatedTestWithLongName() {
+    System.out.println("Executing repeated test with long name");
+  
+    assertEquals(2, Math.addExact(1, 1), "1 + 1 should equal 2");
+}
+```
+The output will now contain the method name along with the repetition index:
+```
+repeatedTestWithLongName() :: repetition 1 of 3(repeatedTestWithLongName())
+repeatedTestWithLongName() :: repetition 2 of 3(repeatedTestWithLongName())
+repeatedTestWithLongName() :: repetition 3 of 3(repeatedTestWithLongName())
+```
+Another option is to use RepeatedTest.SHORT_DISPLAY_NAME which will produce the short name of the test:
+
+```
+repetition 1 of 3(repeatedTestWithShortName())
+repetition 2 of 3(repeatedTestWithShortName())
+repetition 3 of 3(repeatedTestWithShortName())
+```
+If however, we need to use our customized name, it is very much possible:
+
+```java
+@RepeatedTest(value = 3, name = "Custom name {currentRepetition}/{totalRepetitions}")
+void repeatedTestWithCustomDisplayName(TestInfo testInfo) {
+    assertEquals(2, Math.addExact(1, 1), "1 + 1 should equal 2");
+}
+```
+The _{currentRepetition}_ and _{totalRepetitions}_ are the placeholders for the current repetition and the total number of repetitions. These values are automatically provided by JUnit at the runtime, and no additional configuration is required. The output is pretty much what we expected:
+
+```
+Custom name 1/3(repeatedTestWithCustomDisplayName())
+Custom name 2/3(repeatedTestWithCustomDisplayName())
+Custom name 3/3(repeatedTestWithCustomDisplayName())
+```
+## 6. Accessing the RepetitionInfo
+Apart from the name attribute, JUnit provides access to the repetition metadata in our test code as well. This is achieved by adding a RepetitionInfo parameter to our test method:
+
+```java
+@RepeatedTest(3)
+void repeatedTestWithRepetitionInfo(RepetitionInfo repetitionInfo) {
+    System.out.println("Repetition #" + repetitionInfo.getCurrentRepetition());
+  
+    assertEquals(3, repetitionInfo.getTotalRepetitions());
+}
+```
+The output will contain the current repetition index for each of the execution:
+
+```
+Repetition #1
+Repetition #2
+Repetition #3
+```
+The _RepetitionInfo_ is provided by RepetitionInfoParameterResolver and is available only in the context of @RepeatedTest.
+
+## 7. Complete Example for Reference
 ```java
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.logging.Logger;
-
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.RepetitionInfo;
 import org.junit.jupiter.api.TestInfo;
 
-class RepeatedTestsDemo {
-
-    private Logger logger = // ...
+public class RepeatedTestExample {
 
     @BeforeEach
-    void beforeEach(TestInfo testInfo, RepetitionInfo repetitionInfo) {
-        int currentRepetition = repetitionInfo.getCurrentRepetition();
-        int totalRepetitions = repetitionInfo.getTotalRepetitions();
-        String methodName = testInfo.getTestMethod().get().getName();
-        logger.info(String.format("About to execute repetition %d of %d for %s", //
-            currentRepetition, totalRepetitions, methodName));
+    void beforeEachTest() {
+        System.out.println("Before Each Test");
     }
 
-    @RepeatedTest(10)
-    void repeatedTest() {
-        // ...
+    @AfterEach
+    void afterEachTest() {
+        System.out.println("After Each Test");
+        System.out.println("=====================");
     }
 
-    @RepeatedTest(5)
+    @RepeatedTest(3)
+    void repeatedTest(TestInfo testInfo) {
+        System.out.println("Executing repeated test");
+        assertEquals(2, Math.addExact(1, 1), "1 + 1 should equal 2");
+    }
+
+    @RepeatedTest(value = 3, name = RepeatedTest.LONG_DISPLAY_NAME)
+    void repeatedTestWithLongName() {
+        System.out.println("Executing repeated test with long name");
+        assertEquals(2, Math.addExact(1, 1), "1 + 1 should equal 2");
+    }
+
+    @RepeatedTest(value = 3, name = RepeatedTest.SHORT_DISPLAY_NAME)
+    void repeatedTestWithShortName() {
+        System.out.println("Executing repeated test with long name");
+        assertEquals(2, Math.addExact(1, 1), "1 + 1 should equal 2");
+    }
+
+    @RepeatedTest(value = 3, name = "Custom name {currentRepetition}/{totalRepetitions}")
+    void repeatedTestWithCustomDisplayName() {
+        assertEquals(2, Math.addExact(1, 1), "1 + 1 should equal 2");
+    }
+
+    @RepeatedTest(3)
     void repeatedTestWithRepetitionInfo(RepetitionInfo repetitionInfo) {
-        assertEquals(5, repetitionInfo.getTotalRepetitions());
+        System.out.println("Repetition #" + repetitionInfo.getCurrentRepetition());
+        assertEquals(3, repetitionInfo.getTotalRepetitions());
     }
-
-    @RepeatedTest(value = 1, name = "{displayName} {currentRepetition}/{totalRepetitions}")
-    @DisplayName("Repeat!")
-    void customDisplayName(TestInfo testInfo) {
-        assertEquals(testInfo.getDisplayName(), "Repeat! 1/1");
-    }
-
-    @RepeatedTest(value = 1, name = RepeatedTest.LONG_DISPLAY_NAME)
-    @DisplayName("Details...")
-    void customDisplayNameWithLongPattern(TestInfo testInfo) {
-        assertEquals(testInfo.getDisplayName(), "Details... :: repetition 1 of 1");
-    }
-
-    @RepeatedTest(value = 5, name = "Wiederholung {currentRepetition} von {totalRepetitions}")
-    void repeatedTestInGerman() {
-        // ...
-    }
-
 }
 ```
-<div class="paragraph">
-<p>When using the <code>ConsoleLauncher</code> or the <code>junitPlatformTest</code> Gradle plugin with the
-unicode theme enabled, execution of <code>RepeatedTestsDemo</code> results in the following output
-to the console.</p>
-</div>
-
-```
-├─ RepeatedTestsDemo ✔
-│  ├─ repeatedTest() ✔
-│  │  ├─ repetition 1 of 10 ✔
-│  │  ├─ repetition 2 of 10 ✔
-│  │  ├─ repetition 3 of 10 ✔
-│  │  ├─ repetition 4 of 10 ✔
-│  │  ├─ repetition 5 of 10 ✔
-│  │  ├─ repetition 6 of 10 ✔
-│  │  ├─ repetition 7 of 10 ✔
-│  │  ├─ repetition 8 of 10 ✔
-│  │  ├─ repetition 9 of 10 ✔
-│  │  └─ repetition 10 of 10 ✔
-│  ├─ repeatedTestWithRepetitionInfo(RepetitionInfo) ✔
-│  │  ├─ repetition 1 of 5 ✔
-│  │  ├─ repetition 2 of 5 ✔
-│  │  ├─ repetition 3 of 5 ✔
-│  │  ├─ repetition 4 of 5 ✔
-│  │  └─ repetition 5 of 5 ✔
-│  ├─ Repeat! ✔
-│  │  └─ Repeat! 1/1 ✔
-│  ├─ Details... ✔
-│  │  └─ Details... :: repetition 1 of 1 ✔
-│  └─ repeatedTestInGerman() ✔
-│     ├─ Wiederholung 1 von 5 ✔
-│     ├─ Wiederholung 2 von 5 ✔
-│     ├─ Wiederholung 3 von 5 ✔
-│     ├─ Wiederholung 4 von 5 ✔
-│     └─ Wiederholung 5 von 5 ✔
-```
+## 8. Conclusion
+In this quick tutorial, we explored the _@RepeatedTest_ annotation provided by JUnit and learned different ways of configuring it.
+The source code for this post is available on GitHub
