@@ -1,9 +1,9 @@
-## Overview
+## 1. Overview
 In this post,we will create a simple maven project to demonstrate how to create _JUnit 5_ test cases.
 We will see how to run a JUnit 5 example with Maven and also learn new JUnit 5 features.
 JUnit 5 supports JDK 8 and above so make sure that the minimum JDK 8 is installed.
 
-## Create Simple Maven Project
+## 2. Create Simple Maven Project
 
 Let's create a simple maven project. To create simple maven project by executing below command:
 ```
