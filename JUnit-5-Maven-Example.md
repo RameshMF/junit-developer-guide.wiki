@@ -12,7 +12,7 @@ mvn archetype:generate
 -DartifactId=junit5-maven
 ```
 After maven project build success, maven will create default folder structure.
-## Project Packaging Structure
+### 2.1 Project Packaging Structure
 
 * src/main/java – Java Source code packages and classes
 * src/main/resources – NON-Java Resources, such as property files and Spring configuration
