@@ -1,4 +1,6 @@
-**JUnit** provides overloaded assertion methods for all primitive types and Objects and arrays (of primitives or Objects).  The parameter order is expected value followed by an actual value.  Optionally the first parameter can be a String message that is output on failure.
+## Overview
+**JUnit** provides overloaded assertion methods for all _primitive types_ and _Objects_ and _arrays (of primitives or Objects)_.  The parameter order is expected value followed by an actual value.  Optionally the first parameter can be a String message that is output on failure.
+
 There is a slightly different assertion, `assertThat` that has parameters of the optional failure message, the actual value, and a `Matcher` object.  Note that expected and actual are reversed compared to the other assert methods.
 
 Let's create a simple maven project and demonstrate all the assertion methods.
@@ -14,15 +16,15 @@ import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 ```
-### Simple Maven Project
+## Create Simple Maven Project
 
-Let's create a simple maven project.
+Let's create a simple maven project. Create simple maven project by executing below command:
 ```
 mvn archetype:generate
 -DgroupId=org.yourcompany.project
 -DartifactId=application
 ```
-
+After maven project builds success, maven will create default folder structure.
 ### Project Packaging Structure
 
 * src/main/java – Java Source code packages and classes
@@ -50,7 +52,7 @@ mvn archetype:generate
         │               └── AssertTests.java
         └── resources
 ```
-### Update JUnit dependencies in pom.xml file
+## Update JUnit Dependencies in pom.xml File
 
 ```xml
 <dependency>
@@ -60,7 +62,7 @@ mvn archetype:generate
 	<scope>test</scope>
 </dependency>
 ```
-### Create an AssertTests.java
+## Create an AssertTests.java
 
 ```java
 import static org.hamcrest.CoreMatchers.allOf;
@@ -211,3 +213,8 @@ Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
 [INFO] Final Memory: 6M/19M
 [INFO] ------------------------------------------------------------------------
 ```
+## Conclusion
+In this guide, we have learned all the asserts that provided by JUnit 4 Framework by creating a simple maven project. You can create more test methods and apply these asserts to have a hands-on experience. The source code available for this guide on [GitHub](https://github.com/RameshMF/junit-developer-guide/tree/master/junit-assertions-examples).
+On GitHub, there is a multi-module project and this getting started project is a module of it.
+GitHub Repository: [JUnit 4 Developer Guide](https://github.com/RameshMF/junit-developer-guide)
+Diagram Here
