@@ -147,6 +147,7 @@ Tests run: 5, Failures: 0, Errors: 0, Skipped: 2
 ## Conclusion
 In this guide, we have learned the how to _Ignore Tests in Junit_ by creating a maven project. The source code available for this guide on GitHub](https://github.com/RameshMF/junit-developer-guide/tree/master/junit-ignoring-tests-examples).
 On GitHub, there is a multi-module project and this getting started project is a module of it.
+
 GitHub Repository: [JUnit Developers Guide](https://github.com/RameshMF/junit-developer-guide)
 
 Diagram here
