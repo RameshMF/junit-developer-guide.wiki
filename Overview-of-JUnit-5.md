@@ -80,3 +80,7 @@ The following are things you have to watch out for when migrating existing JUnit
 * @RunWith no longer exists; superseded by `@ExtendWith`.
 
 * `@Rule` and `@ClassRule` no longer exist; superseded by `@ExtendWith`; see the following section for partial rule support.
+
+## Conclusion
+In this post, we have seen what are all difference between JUnit 4 and JUnit. What are the enhancement made in JUnit 5 that is JUnit supports Java 8 and above.
+Read more about JUnit 5 on JUnit 5 Developer Guide
