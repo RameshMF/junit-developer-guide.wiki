@@ -1,6 +1,10 @@
-Nested tests give the test writer more capabilities to express the relationship among several group of tests. Here’s an elaborate example.
+## Overview
+Nested tests give the test writer more capabilities to express the relationship among several group of tests.
 
-### Nested test suite for testing a stack
+Example:
+Let’s say we need to write tests for a class that has some functions and several of them have complex business domain logic. Normally, we can put on the tests for all methods of that class in the same test class. However, if we want to group all the test methods for those several complex methods together, or if we want to group all related test methods by features, we can use the JUnit 5 _@Nested_ annotation to achieve those purposes.
+
+## Nested test suite for testing a stack
 
 ```java
 import static org.junit.jupiter.api.Assertions.assertEquals;
