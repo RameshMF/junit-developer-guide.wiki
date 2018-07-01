@@ -1,5 +1,12 @@
-# Expected Exceptions
+Overview
+I this guide, we will learn how to test exception thrown by methods with unexpected condition.
 
+There is three approaches throw which we can handle an exception.
+* Expected Exceptions
+* ExpectedException Rule
+* Try/Catch Idiom
+
+### Expected Exceptions
 How do you verify that code throws exceptions as expected?
 Verifying that code completes normally is important, but making sure the code behaves as expected in exceptional situations is vital too. For example:
 ```java
@@ -14,7 +21,8 @@ public void empty() {
 ```
 The `expected` parameter should be used with care. The above test will pass if *any* code in the method throws `IndexOutOfBoundsException`. For longer tests, it's recommended to use the `ExpectedException` rule, which is described below.
 
-## Deeper Testing of the Exception
+**Deeper Testing of the Exception**
+
 The above approach is useful for simple cases, but it has its limits. For example, you can't test the value of the message in the exception, or the state of a domain object after the exception has been thrown.  
 
 ### Try/Catch Idiom
