@@ -5,7 +5,7 @@ There is a slightly different assertion, `assertThat` that has parameters of the
 
 Let's create a simple maven project and demonstrate all the assertion methods.
 
-```
+```java
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
