@@ -121,7 +121,7 @@ testOneItemCollection()
 tearDown()
 oneTimeTearDown()
 ```
-4.1 Fixture Example
+### 4.1 Fixture Example
 * Add a field for each part of the fixture
 * Annotate a method with _@org.junit.Before_ and initialize the variables in that method
 * Annotate a method with _@org.junit.After_ to release any permanent resources you allocated in setUp
