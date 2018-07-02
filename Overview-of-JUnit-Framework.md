@@ -162,7 +162,21 @@ public void simpleAdd() {
 ```
 If you want to write a test similar to one you have already written, write a Fixture instead.
 
-## 6. Conclusion
+## 6. Expected Exceptions
+How do you verify that code throws exceptions as expected?
+
+Verifying that code completes normally is only part of programming. Making sure the code behaves as expected in exceptional situations is part of the craft of programming too. For example:
+```java
+new ArrayList<Object>().get(0);
+```
+This code should throw an _IndexOutOfBoundsException_. The _@Test_ annotation has an optional parameter expected that takes as values subclasses of _Throwable_. If we wanted to verify that _ArrayList_ throws the correct exception, we would write:
+```java
+@Test(expected= IndexOutOfBoundsException.class)
+public void empty() {
+    new ArrayList<Object>().get(0);
+}
+```
+## 7. Conclusion
 In this post, we have discussed what is JUnit framework and benefits of using JUnit Framework, basic template, fixture and an example. Learn JUnit framework on [JUnit 4 Developers Guide](http://java-developers-guide.blogspot.com/p/junit-4.html).
 
 
