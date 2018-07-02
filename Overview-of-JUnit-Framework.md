@@ -1,5 +1,5 @@
 This post gives an overview of _JUnit Framework_.
-## What is JUnit?
+## 1. What is JUnit?
 JUnit is a simple, open source framework to write and run repeatable tests. It is an instance of the xUnit architecture for unit testing frameworks. JUnit features include:
 
 * Assertions for testing expected results
@@ -20,7 +20,7 @@ JUnit was originally written by _Erich Gamma and Kent Beck_.
 
 6. You can also integrate Ant with JUnit to allow executing test suites (all unit test cases) as part of the build process, capturing their output, and generating rich color enhanced reports. So, every time your build is ready, you can check the JUnit report which would instantly tell the complete unit testing status.
 
-## JUnit Simple Basic Template
+## 3. JUnit Simple Basic Template
 The following templates are a good starting point. Copy/paste and edit these templates to suit your coding style.
 
 SampleTest is a basic test template:
@@ -60,7 +60,9 @@ public class SampleTest {
     }
 }
 ```
-## The setUp() and tearDown() code once for all of my tests
+## 4. Fixture
+
+let's see how to The _setUp()_ and _tearDown()_ code once for all of my tests.
 If two or more tests must share the same test fixture state, then the tests may be trying to tell you that the classes under test have some undesirable dependencies.
 
 Refactoring the design to further decouple the classes under test and eliminate code duplication is usually a better investment than setting up a shared test fixture.
@@ -119,3 +121,48 @@ testOneItemCollection()
 tearDown()
 oneTimeTearDown()
 ```
+4.1 Fixture Example
+* Add a field for each part of the fixture
+* Annotate a method with _@org.junit.Before_ and initialize the variables in that method
+* Annotate a method with _@org.junit.After_ to release any permanent resources you allocated in setUp
+For example, to write several test cases that want to work with different combinations of 12 Swiss Francs, 14 Swiss Francs, and 28 US Dollars, first create a fixture:
+```java
+public class MoneyTest {
+    private Money f12CHF;
+    private Money f14CHF;
+    private Money f28USD;
+
+    @Before public void setUp() {
+        f12CHF= new Money(12, "CHF");
+        f14CHF= new Money(14, "CHF");
+        f28USD= new Money(28, "USD");
+    }
+}
+```
+Once you have the Fixture in place, you can write as many Test Cases as you’d like. Add as many test methods (annotated with @Test) as you’d like.
+
+## 5. Create Simple JUnit Test Case
+
+1. Annotate a method with _@org.junit.Test_
+
+2. When you want to check a value, import org.junit.Assert.* statically, call assertTrue() and pass a boolean that is true if the test succeeds
+
+3. Run test
+
+For example, to test that the sum of two Moneys with the same currency contains a value which is the sum of the values of the two Moneys, write:
+```java
+@Test
+public void simpleAdd() {
+    Money m12CHF= new Money(12, "CHF");
+    Money m14CHF= new Money(14, "CHF");
+    Money expected= new Money(26, "CHF");
+    Money result= m12CHF.add(m14CHF);
+    assertTrue(expected.equals(result));
+}
+```
+If you want to write a test similar to one you have already written, write a Fixture instead.
+
+## 6. Conclusion
+In this post, we have discussed what is JUnit framework and benefits of using JUnit Framework, basic template, fixture and an example. Learn JUnit framework on [JUnit 4 Developers Guide](http://java-developers-guide.blogspot.com/p/junit-4.html).
+
+
