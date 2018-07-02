@@ -24,7 +24,7 @@ JUnit was originally written by _Erich Gamma and Kent Beck_.
 The following templates are a good starting point. Copy/paste and edit these templates to suit your coding style.
 
 SampleTest is a basic test template:
-```
+```java
 import static org.junit.Assert.*;
  
 public class SampleTest {
