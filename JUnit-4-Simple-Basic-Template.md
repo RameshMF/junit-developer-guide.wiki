@@ -98,3 +98,68 @@ testOneItemCollection()
 tearDown()
 oneTimeTearDown()
 ```
+
+Real World Example using JUnit Framework
+Let's we have School Management System application and we want to write a sample test cases for School entity.
+In this example we will see the sample JUnit test cases for School entity.
+```java
+public class SchoolServiceImplTest { 
+    private SchoolService schoolService;
+       
+    /**
+     * This method initialize all domain objects required for test methods.
+     */
+    @Before
+    public final void setUp() throws Exception {
+
+        // Instantiates a School instance;
+        school = new School();
+        school.setName("smsSchool");
+        school.setAddress("smsSchool");
+        school.setContactNo("0778563251");
+        school.setFaxNo("0778563251");
+        school.setWebsite("virtusa.lk");
+        school.setStartedDate(date);
+        school.setModifiedTime(date);        
+    }
+  
+    @Test
+    public final void testAddSchool() throws Exception {
+            School newSchool = schoolService.addSchool(school);
+            assertNotNull("School Type object should not null ", newSchool);		
+    }
+
+   
+    @Test
+    public final void testUpdateSchool() {
+            School newSchool = schoolService.addSchool(school);
+            assertNotNull(newSchool);
+            newSchool.setContactNo("0145785545");
+            schoolService.updateSchool(newSchool);
+    }
+
+    @Test
+    public final void testFindSchool() throws AkuraAppException {
+
+            School newSchool = schoolService.addSchool(school);
+            assertNotNull(newSchool);
+            School findSchool = schoolService.findSchool(
+                    newSchool.getSchoolId());
+            assertNotNull("School Type object should not null ", findSchool);
+    }
+
+   
+    @Test
+    public final void testGetSchoolList() throws AkuraAppException {
+            School newSchool = schoolService.addSchool(school);
+            assertNotNull(newSchool);
+            List<School> schoolList = schoolService.getSchoolList();
+    }
+
+   
+    @After
+    public final void teardown() throws SchoolNotFoundException {   
+         schoolDao.delete(school);
+    }
+}
+```
