@@ -99,7 +99,7 @@ tearDown()
 oneTimeTearDown()
 ```
 
-Real World Example using JUnit Framework
+## Real World Example using JUnit Framework
 Let's we have School Management System application and we want to write a sample test cases for School entity.
 In this example we will see the sample JUnit test cases for School entity.
 ```java
