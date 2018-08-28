@@ -15,7 +15,10 @@ From version 4.11, JUnit will by default use a deterministic, but not predictabl
 
 ## Example
 ```java
+package com.developersguide.junit;
+
 import org.junit.FixMethodOrder;
+
 import org.junit.Test;
 import org.junit.runners.MethodSorters;
 
@@ -33,6 +36,16 @@ public class TestMethodOrder {
     @Test
     public void testC() {
         System.out.println("third");
+    }
+    
+    @Test
+    public void testE() {
+        System.out.println("fifth");
+    }
+    
+    @Test
+    public void testD() {
+        System.out.println("fourth");
     }
 }
 ```
